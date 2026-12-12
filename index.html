@@ -24,92 +24,12 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Left: Settings -->
-      <div class="flex items-center gap-3">
-        <button onclick="openSettingsModal()" class="text-xs uppercase tracking-[0.15em] text-neutral-600 hover:text-black flex items-center gap-1.5 border border-neutral-200 px-3 py-2 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span class="hidden sm:inline">Tetapan</span>
-        </button>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 grid grid-cols-3 items-center">
+      <!-- Left: Minimal Tag -->
+      <div class="flex items-center">
+        <span class="hidden sm:inline text-[11px] uppercase tracking-[0.2em] text-neutral-500">Katalog Rasmi</span>
       </div>
 
       <!-- Center: Official Logo -->
       <a href="#" class="flex items-center justify-center">
-        <img id="headerLogo" src="logo-tupai.png" alt="TUPAI Apparel" class="h-12 sm:h-14 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');" />
-        <span id="logoTextFallback" class="hidden text-xl sm:text-2xl font-bold tracking-[0.25em] uppercase">TUPAI APPAREL</span>
-      </a>
-
-      <!-- Right: Bag Button -->
-      <div class="flex items-center">
-        <button onclick="openBagDrawer()" class="relative flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium border border-black px-4 py-2.5 hover:bg-black hover:text-white transition">
-          <span>Bag</span>
-          <span id="bagCountBadge" class="bg-black text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Single Product Showcase -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-      
-      <!-- Left: Product Image Gallery -->
-      <div class="lg:col-span-6">
-        <div class="relative aspect-square bg-neutral-100 overflow-hidden border border-neutral-200 group">
-          <img 
-            id="mainProductImg" 
-            src="polo-mh01.jpg" 
-            alt="MH01 Premium Polo LUXEBLEND - Navy Blue" 
-            onclick="openZoomModal()"
-            class="w-full h-full object-cover object-center cursor-zoom-in transition duration-500 group-hover:scale-[1.02]"
-            onerror="handleProductImgError(this)"
-          />
-          <!-- Fallback Vector Polo Illustration if image file missing -->
-          <div id="productSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-neutral-100 p-8 text-center">
-            <svg class="w-48 h-48 text-[#1B2A4A] mb-4" viewBox="0 0 200 200" fill="currentColor">
-              <path d="M60 35 L82 25 C90 35 110 35 118 25 L140 35 L175 65 L155 90 L140 78 L140 175 L60 175 L60 78 L45 90 L25 65 Z"/>
-            </svg>
-            <p class="text-xs uppercase tracking-widest text-neutral-500">Letakkan fail <strong class="text-black">polo-mh01.jpg</strong> dalam folder sama</p>
-          </div>
-
-          <button onclick="openZoomModal()" class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] border border-neutral-200 hover:bg-black hover:text-white transition">
-            Zum
-          </button>
-
-          <label class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3.5 py-2 text-[10px] uppercase tracking-[0.15em] border border-neutral-300 hover:bg-black hover:text-white transition cursor-pointer shadow-sm">
-            Tukar Gambar
-            <input type="file" accept="image/*" class="hidden" onchange="uploadCustomProductImage(event)" />
-          </label>
-        </div>
-      </div>
-
-      <!-- Right: Product Details & Purchase Controls -->
-      <div class="lg:col-span-6 flex flex-col justify-center">
-        <div class="border-b border-neutral-200 pb-6">
-          <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-500 mb-2">Edisi Teras • Kod MH01</p>
-          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-black uppercase">MH01 Premium Polo LUXEBLEND</h1>
-          <p class="text-xl sm:text-2xl font-medium text-black mt-3">RM39.90</p>
-        </div>
-
-        <!-- Color Selection (Single Option: Navy Blue) -->
-        <div class="py-6 border-b border-neutral-200">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Warna</span>
-            <span class="text-xs font-medium uppercase tracking-[0.1em]">Navy Blue</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <button type="button" class="w-9 h-9 rounded-full bg-[#1B2A4A] ring-2 ring-offset-2 ring-black focus:outline-none" title="Navy Blue"></button>
-          </div>
-        </div>
-
-        <!-- Size Selection (XS to 7XL, excluding 6XL) -->
-        <div class="py-6 border-b border-neutral-200">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Pilih Saiz</span>
-            <span id="selectedSizeLabel" class="text-xs font-semibold uppercase tracking-[0.1em]">L</span>
-          </div>
-          <div id="sizeGrid" class="grid grid-cols-5 gap-2"></div>
-        </div>
-
-        <!-- Quantity & Add to Bag -->
-        <div
+        <img id="headerLogo" src="logo-tupai.png" alt="TUPAI Apparel" class="h-12 sm:h-14 w-auto object-contain" onerror
