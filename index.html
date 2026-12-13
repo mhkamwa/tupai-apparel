@@ -25,18 +25,15 @@
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 grid grid-cols-3 items-center">
-      <!-- Left: Minimal Tag -->
-      <div class="flex items-center">
+      <div>
         <span class="hidden sm:inline text-[11px] uppercase tracking-[0.2em] text-neutral-500">Katalog Rasmi</span>
       </div>
 
-      <!-- Center: Official Logo -->
       <a href="#" class="flex items-center justify-center">
         <img id="headerLogo" src="logo-tupai.png" alt="TUPAI Apparel" class="h-12 sm:h-14 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');" />
         <span id="logoTextFallback" class="hidden text-xl sm:text-2xl font-bold tracking-[0.25em] uppercase text-center">TUPAI APPAREL</span>
       </a>
 
-      <!-- Right: Bag Button -->
       <div class="flex items-center justify-end">
         <button onclick="openBagDrawer()" class="relative flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium border border-black px-4 py-2.5 hover:bg-black hover:text-white transition">
           <span>Bag</span>
@@ -56,19 +53,17 @@
           <img 
             id="mainProductImg" 
             src="polo-mh01.jpg" 
-            alt="MH01 Premium Polo LUXEBLEND - Navy Blue" 
+            alt="MH01 Premium Polo LUXEBLEND" 
             onclick="openZoomModal()"
             class="w-full h-full object-cover object-center cursor-zoom-in transition duration-500 group-hover:scale-[1.02]"
             onerror="handleProductImgError(this)"
           />
-          <!-- Clean Vector Fallback only if image file is not yet uploaded -->
           <div id="productSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-neutral-100 p-8 text-center">
             <svg class="w-48 h-48 text-[#1B2A4A]" viewBox="0 0 200 200" fill="currentColor">
               <path d="M60 35 L82 25 C90 35 110 35 118 25 L140 35 L175 65 L155 90 L140 78 L140 175 L60 175 L60 78 L45 90 L25 65 Z"/>
             </svg>
           </div>
 
-          <!-- Magnifying Glass Zoom Icon Button -->
           <button type="button" onclick="openZoomModal()" aria-label="Zum gambar" title="Zum gambar" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur p-2.5 text-black border border-neutral-200 hover:bg-black hover:text-white transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15zM10.5 7.5v6m-3-3h6" />
@@ -85,22 +80,22 @@
           <p class="text-xl sm:text-2xl font-medium text-black mt-3">RM39.90</p>
         </div>
 
-        <!-- Color Selection (Single Option: Navy Blue) -->
+        <!-- Color Selection -->
         <div class="py-6 border-b border-neutral-200">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Warna</span>
-            <span class="text-xs font-medium uppercase tracking-[0.1em]">Navy Blue</span>
+            <span id="selectedColorLabel" class="text-xs font-semibold uppercase tracking-[0.1em]">Navy</span>
           </div>
-          <div class="flex items-center gap-3">
-            <button type="button" class="w-9 h-9 rounded-full bg-[#1B2A4A] ring-2 ring-offset-2 ring-black focus:outline-none" title="Navy Blue"></button>
-          </div>
+          <div id="colorPickerGrid" class="flex flex-wrap items-center gap-3"></div>
         </div>
 
-        <!-- Size Selection (XS to 7XL, excluding 6XL) -->
+        <!-- Size Selection & Size Chart Button -->
         <div class="py-6 border-b border-neutral-200">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Pilih Saiz</span>
-            <span id="selectedSizeLabel" class="text-xs font-semibold uppercase tracking-[0.1em]">L</span>
+            <button onclick="openSizeChartModal()" class="text-xs text-neutral-500 hover:text-black underline tracking-wide flex items-center gap-1">
+              <span>Carta Saiz</span>
+            </button>
           </div>
           <div id="sizeGrid" class="grid grid-cols-5 gap-2"></div>
         </div>
@@ -119,7 +114,7 @@
           </div>
         </div>
 
-        <!-- Minimalist Fabric & Spec Notes -->
+        <!-- Spec Notes -->
         <div class="pt-4 space-y-2.5 text-xs text-neutral-600 leading-relaxed">
           <p>• Fabrik <strong class="text-black font-medium">LUXEBLEND</strong> bernafas, lembut, dan tidak mudah berkedut.</p>
           <p>• Potongan kemas moden sesuai untuk gaya kasual mahupun korporat.</p>
@@ -143,13 +138,11 @@
   <!-- Slide-out Bag & Checkout Drawer -->
   <div id="bagBackdrop" onclick="closeBagDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
   <aside id="bagDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    <!-- Drawer Header -->
     <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between">
       <h2 class="text-xs uppercase tracking-[0.2em] font-semibold">Beg Beli-Belah (<span id="drawerBagCount">0</span>)</h2>
       <button onclick="closeBagDrawer()" class="text-neutral-500 hover:text-black text-xl leading-none">&times;</button>
     </div>
 
-    <!-- Free Shipping Progress -->
     <div class="bg-neutral-50 px-6 py-3 border-b border-neutral-200">
       <p id="shippingBannerText" class="text-[11px] text-neutral-700 tracking-wide">Tambah RM150.00 lagi untuk penghantaran percuma.</p>
       <div class="w-full bg-neutral-200 h-1 mt-2 overflow-hidden">
@@ -157,12 +150,9 @@
       </div>
     </div>
 
-    <!-- Scrollable Drawer Body -->
     <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-      <!-- Bag Items List -->
       <div id="bagItemsContainer" class="space-y-4"></div>
 
-      <!-- Customer Details Form -->
       <form id="checkoutForm" onsubmit="proceedToToyyibPay(event)" class="hidden pt-5 border-t border-neutral-200 space-y-4">
         <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Maklumat Penghantaran</h3>
         
@@ -215,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Totals Summary -->
         <div class="bg-neutral-50 p-4 border border-neutral-200 space-y-2 text-xs">
           <div class="flex justify-between text-neutral-600">
             <span>Subjumlah</span>
@@ -276,7 +265,6 @@
         </div>
       </div>
 
-      <!-- Receipt View after Payment Success -->
       <div id="receiptBody" class="hidden p-6 space-y-4">
         <div class="text-center border-b border-neutral-200 pb-4">
           <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] uppercase tracking-widest px-3 py-1 font-semibold mb-2">Pembayaran Berjaya</span>
@@ -303,35 +291,152 @@
     <img id="zoomedImg" src="polo-mh01.jpg" alt="MH01 Premium Polo LUXEBLEND" class="max-h-[90vh] max-w-[90vw] object-contain" />
   </div>
 
+  <!-- Size Chart Modal -->
+  <div id="sizeChartModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl border border-neutral-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
+        <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Carta Saiz • MH01 LUXEBLEND</h3>
+        <button onclick="closeSizeChartModal()" class="text-xl text-neutral-500 hover:text-black leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto">
+        <p class="text-xs text-neutral-500 mb-4">*Semua ukuran adalah dalam unit inci (Inch) dengan toleransi ±0.5 inci.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-neutral-300 text-neutral-600 uppercase tracking-wider bg-neutral-50">
+                <th class="py-2.5 px-3">SIZE (INCH)</th>
+                <th class="py-2.5 px-3">XS</th>
+                <th class="py-2.5 px-3">S</th>
+                <th class="py-2.5 px-3">M</th>
+                <th class="py-2.5 px-3">L</th>
+                <th class="py-2.5 px-3">XL</th>
+                <th class="py-2.5 px-3">XXL</th>
+                <th class="py-2.5 px-3">3XL</th>
+                <th class="py-2.5 px-3">5XL</th>
+                <th class="py-2.5 px-3">7XL</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Chest</td>
+                <td class="py-2.5 px-3">36"</td>
+                <td class="py-2.5 px-3">38"</td>
+                <td class="py-2.5 px-3">40"</td>
+                <td class="py-2.5 px-3">42"</td>
+                <td class="py-2.5 px-3">44"</td>
+                <td class="py-2.5 px-3">46"</td>
+                <td class="py-2.5 px-3">48"</td>
+                <td class="py-2.5 px-3">51"</td>
+                <td class="py-2.5 px-3">54"</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Length</td>
+                <td class="py-2.5 px-3">24.0"</td>
+                <td class="py-2.5 px-3">24.5"</td>
+                <td class="py-2.5 px-3">25.5"</td>
+                <td class="py-2.5 px-3">26.5"</td>
+                <td class="py-2.5 px-3">27.5"</td>
+                <td class="py-2.5 px-3">28.5"</td>
+                <td class="py-2.5 px-3">29.5"</td>
+                <td class="py-2.5 px-3">30.5"</td>
+                <td class="py-2.5 px-3">31.5"</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Shoulder</td>
+                <td class="py-2.5 px-3">16.0"</td>
+                <td class="py-2.5 px-3">17.0"</td>
+                <td class="py-2.5 px-3">17.5"</td>
+                <td class="py-2.5 px-3">18.0"</td>
+                <td class="py-2.5 px-3">18.5"</td>
+                <td class="py-2.5 px-3">19.0"</td>
+                <td class="py-2.5 px-3">19.5"</td>
+                <td class="py-2.5 px-3">20.5"</td>
+                <td class="py-2.5 px-3">21.5"</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Sleeve</td>
+                <td class="py-2.5 px-3">7.0"</td>
+                <td class="py-2.5 px-3">7.5"</td>
+                <td class="py-2.5 px-3">8.0"</td>
+                <td class="py-2.5 px-3">8.5"</td>
+                <td class="py-2.5 px-3">9.0"</td>
+                <td class="py-2.5 px-3">9.5"</td>
+                <td class="py-2.5 px-3">10.0"</td>
+                <td class="py-2.5 px-3">10.5"</td>
+                <td class="py-2.5 px-3">11.0"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex justify-end">
+        <button onclick="closeSizeChartModal()" class="px-5 py-2 bg-black text-white text-xs uppercase tracking-wider font-medium hover:bg-neutral-800 transition">
+          Faham
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // ==========================================
-    // TETAPAN PENJUAL (Kemaskini maklumat anda di sini)
-    // ==========================================
     const STORE_CONFIG = {
-      whatsappNumber: '60123456789', // Tukar kepada nombor WhatsApp anda (format 601...)
-      toyyibpaySecretKey: '',        // Masukkan User Secret Key ToyyibPay anda jika ada
-      toyyibpayCategoryCode: ''      // Masukkan Category Code ToyyibPay anda jika ada
+      whatsappNumber: '60123456789',
+      toyyibpaySecretKey: '',
+      toyyibpayCategoryCode: ''
     };
+
+    const COLORS = [
+      { name: 'White', hex: '#FFFFFF', isLight: true },
+      { name: 'Light Grey', hex: '#D1D5DB', isLight: true },
+      { name: 'Red', hex: '#991B1B', isLight: false },
+      { name: 'Maroon', hex: '#6E1E2B', isLight: false },
+      { name: 'Sea Blue', hex: '#0284C7', isLight: false },
+      { name: 'Navy', hex: '#1E293B', isLight: false },
+      { name: 'Dark Grey', hex: '#374151', isLight: false },
+      { name: 'Black', hex: '#0F172A', isLight: false }
+    ];
 
     const PRODUCT = {
       id: 'MH01',
       name: 'MH01 Premium Polo LUXEBLEND',
       price: 39.90,
-      color: 'Navy Blue',
-      imgSrc: 'polo-mh01.jpg' // Pastikan fail gambar dinamakan tepat: polo-mh01.jpg
+      imgSrc: 'polo-mh01.jpg'
     };
 
-    // Saiz XS hingga 7XL (tanpa 6XL)
-    const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '7XL'];
+    const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '5XL', '7XL'];
 
+    let selectedColor = COLORS[5];
     let selectedSize = 'L';
     let currentQty = 1;
     let bag = [];
     let latestOrder = null;
 
     function init() {
+      renderColors();
       renderSizes();
       renderBag();
+    }
+
+    function renderColors() {
+      const container = document.getElementById('colorPickerGrid');
+      container.innerHTML = COLORS.map(col => `
+        <button 
+          type="button" 
+          onclick="selectColor('${col.name}')"
+          class="w-9 h-9 rounded-full relative transition focus:outline-none ${
+            selectedColor.name === col.name ? 'ring-2 ring-offset-2 ring-black scale-110' : 'hover:scale-105'
+          } ${col.isLight ? 'border border-neutral-300' : ''}"
+          style="background-color: ${col.hex};"
+          title="${col.name}">
+        </button>
+      `).join('');
+      document.getElementById('selectedColorLabel').textContent = selectedColor.name;
+    }
+
+    function selectColor(colorName) {
+      selectedColor = COLORS.find(c => c.name === colorName);
+      renderColors();
     }
 
     function renderSizes() {
@@ -366,14 +471,15 @@
     }
 
     function addToBag() {
-      const existingIndex = bag.findIndex(item => item.size === selectedSize);
+      const existingIndex = bag.findIndex(item => item.size === selectedSize && item.color === selectedColor.name);
       if (existingIndex > -1) {
         bag[existingIndex].qty += currentQty;
       } else {
         bag.push({
           id: PRODUCT.id,
           name: PRODUCT.name,
-          color: PRODUCT.color,
+          color: selectedColor.name,
+          colorHex: selectedColor.hex,
           size: selectedSize,
           price: PRODUCT.price,
           qty: currentQty
@@ -430,7 +536,10 @@
 
       container.innerHTML = bag.map((item, idx) => `
         <div class="flex gap-4 border-b border-neutral-100 pb-4">
-          <img src="${PRODUCT.imgSrc}" alt="${item.name}" class="w-16 h-20 object-cover bg-neutral-100 border border-neutral-200" onerror="this.style.display='none'" />
+          <div class="w-16 h-20 relative flex-shrink-0 bg-neutral-100 border border-neutral-200 overflow-hidden">
+            <img src="${PRODUCT.imgSrc}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+            <span class="w-3 h-3 rounded-full absolute top-1.5 right-1.5 border border-white" style="background-color: ${item.colorHex};"></span>
+          </div>
           <div class="flex-1 text-xs space-y-1">
             <p class="font-semibold uppercase">${item.name}</p>
             <p class="text-neutral-500">Warna: ${item.color} • Saiz: <strong class="text-black">${item.size}</strong></p>
@@ -492,7 +601,7 @@
       document.getElementById('receiptBody').classList.remove('hidden');
 
       document.getElementById('recRef').textContent = `No. Rujukan: ${latestOrder.refNo} (${bank})`;
-      const itemsText = latestOrder.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', ');
+      const itemsText = latestOrder.items.map(i => `${i.name} [${i.color}] (${i.size}) x${i.qty}`).join(', ');
 
       document.getElementById('recDetails').innerHTML = `
         <p><strong>Nama:</strong> ${latestOrder.name}</p>
@@ -522,6 +631,14 @@
 
     function closeToyyibModal() {
       document.getElementById('toyyibModal').classList.add('hidden');
+    }
+
+    function openSizeChartModal() {
+      document.getElementById('sizeChartModal').classList.remove('hidden');
+    }
+
+    function closeSizeChartModal() {
+      document.getElementById('sizeChartModal').classList.add('hidden');
     }
 
     function openZoomModal() {
