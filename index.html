@@ -221,65 +221,54 @@
         </div>
 
         <button type="submit" class="w-full py-3.5 bg-black text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-neutral-800 transition">
-          Bayar ke ToyyibPay
+          Teruskan ke Pembayaran
         </button>
       </form>
     </div>
   </aside>
 
-  <!-- ToyyibPay Payment Gateway Modal -->
+  <!-- Direct ToyyibPay & WhatsApp Confirmation Modal (Option 2) -->
   <div id="toyyibModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md border border-neutral-200 shadow-2xl overflow-hidden">
       <div class="bg-[#0B2239] text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <p class="text-[10px] uppercase tracking-widest text-sky-300">Gerbang Pembayaran FPX</p>
-          <h3 class="text-base font-bold tracking-wide">toyyibPay</h3>
+          <p class="text-[10px] uppercase tracking-widest text-sky-300">Ringkasan & Pembayaran</p>
+          <h3 class="text-base font-bold tracking-wide">TUPAI APPAREL • toyyibPay</h3>
         </div>
         <button onclick="closeToyyibModal()" class="text-white/70 hover:text-white text-xl">&times;</button>
       </div>
 
-      <div id="toyyibBody" class="p-6 space-y-4">
-        <div class="bg-neutral-50 border border-neutral-200 p-4 text-xs space-y-1.5">
-          <div class="flex justify-between"><span class="text-neutral-500">Peniaga:</span><span class="font-semibold">TUPAI APPAREL (Anwars Studio)</span></div>
+      <div class="p-6 space-y-4">
+        <div class="bg-neutral-50 border border-neutral-200 p-4 text-xs space-y-2">
+          <div class="flex justify-between"><span class="text-neutral-500">No. Rujukan:</span><span id="tpRefNo" class="font-mono font-semibold">-</span></div>
           <div class="flex justify-between"><span class="text-neutral-500">Pelanggan:</span><span id="tpCustName" class="font-medium">-</span></div>
-          <div class="flex justify-between"><span class="text-neutral-500">No. Rujukan:</span><span id="tpRefNo" class="font-mono">-</span></div>
-          <div class="flex justify-between text-sm font-bold pt-2 border-t border-neutral-200"><span>Jumlah FPX:</span><span id="tpAmount">RM0.00</span></div>
+          <div id="tpItemsSummary" class="text-neutral-600 pt-1 border-t border-neutral-200"></div>
+          <div class="flex items-center justify-between text-base font-bold pt-2 border-t border-neutral-200">
+            <span>Jumlah Perlu Dibayar:</span>
+            <div class="flex items-center gap-2">
+              <span id="tpAmount" class="text-black">RM0.00</span>
+              <button type="button" onclick="copyExactAmount()" class="text-[10px] uppercase tracking-wider border border-neutral-300 px-2 py-1 bg-white hover:bg-neutral-100 font-normal">
+                Salin
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1.5">Pilih Bank Perbankan Internet (FPX)</label>
-          <select id="fpxBank" class="w-full border border-neutral-300 px-3 py-2.5 text-sm bg-white">
-            <option>Maybank2u</option>
-            <option>CIMB Clicks</option>
-            <option>Public Bank</option>
-            <option>RHB Now</option>
-            <option>Bank Islam</option>
-            <option>Hong Leong Connect</option>
-            <option>AmOnline</option>
-          </select>
+        <div class="text-xs text-neutral-600 space-y-1.5 bg-amber-50 border border-amber-200 p-3.5">
+          <p class="font-semibold text-amber-900">Langkah Pembayaran Pantas:</p>
+          <p>1. Klik butang <strong>Bayar di ToyyibPay</strong> di bawah dan masukkan jumlah tepat <strong id="tpAmountGuide" class="text-black">RM0.00</strong>.</p>
+          <p>2. Selepas selesai bayar, klik <strong>Hantar Butiran ke WhatsApp</strong> untuk pengesahan pengeposan.</p>
         </div>
 
-        <div class="flex gap-3 pt-2">
-          <button onclick="closeToyyibModal()" class="flex-1 py-3 border border-neutral-300 text-xs uppercase tracking-wider hover:bg-neutral-100">Batal</button>
-          <button onclick="confirmSimulatedPayment()" class="flex-1 py-3 bg-[#0B2239] text-white text-xs uppercase tracking-wider font-semibold hover:opacity-95">Sahkan Bayaran</button>
-        </div>
-      </div>
-
-      <div id="receiptBody" class="hidden p-6 space-y-4">
-        <div class="text-center border-b border-neutral-200 pb-4">
-          <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] uppercase tracking-widest px-3 py-1 font-semibold mb-2">Pembayaran Berjaya</span>
-          <h4 class="text-base font-bold uppercase tracking-wider">Resit Rasmi Tempahan</h4>
-          <p id="recRef" class="text-xs text-neutral-500 font-mono mt-1"></p>
-        </div>
-
-        <div id="recDetails" class="text-xs space-y-2 text-neutral-700"></div>
-
-        <div class="pt-3 space-y-2">
-          <a id="whatsappOrderBtn" href="#" target="_blank" class="block w-full text-center py-3 bg-emerald-600 text-white text-xs uppercase tracking-wider font-semibold hover:bg-emerald-700 transition">
-            Hantar Resit ke WhatsApp Penjual
+        <div class="space-y-2.5 pt-1">
+          <a id="directToyyibBtn" href="#" target="_blank" class="block w-full text-center py-3.5 bg-[#0B2239] text-white text-xs uppercase tracking-[0.15em] font-semibold hover:opacity-95 transition">
+            1. Bayar di ToyyibPay (FPX) &rarr;
           </a>
-          <button onclick="finishOrder()" class="w-full py-2.5 border border-neutral-300 text-xs uppercase tracking-wider hover:bg-neutral-100">
-            Tutup & Kembali ke Kedai
+          <a id="whatsappOrderBtn" href="#" target="_blank" class="block w-full text-center py-3.5 bg-emerald-600 text-white text-xs uppercase tracking-[0.15em] font-semibold hover:bg-emerald-700 transition">
+            2. Hantar Butiran ke WhatsApp
+          </a>
+          <button type="button" onclick="finishOrder()" class="w-full py-2.5 border border-neutral-300 text-xs uppercase tracking-wider text-neutral-600 hover:bg-neutral-100">
+            Selesai & Kosongkan Beg
           </button>
         </div>
       </div>
@@ -380,10 +369,12 @@
   </div>
 
   <script>
+    // ========================================================
+    // TETAPAN KEDAI (Tukar 2 pautan ini mengikut akaun anda)
+    // ========================================================
     const STORE_CONFIG = {
-      whatsappNumber: '60123456789',
-      toyyibpaySecretKey: '',
-      toyyibpayCategoryCode: ''
+      whatsappNumber: '60123456789', // Tukar kepada nombor WhatsApp anda (contoh: 60183458687)
+      toyyibpayBillUrl: 'https://toyyibpay.com/Tempahan-TUPAI-Apparel' // Tampal pautan Bill ToyyibPay anda di sini
     };
 
     const COLORS = [
@@ -585,42 +576,38 @@
         total
       };
 
-      document.getElementById('tpCustName').textContent = latestOrder.name;
-      document.getElementById('tpRefNo').textContent = latestOrder.refNo;
-      document.getElementById('tpAmount').textContent = `RM${latestOrder.total.toFixed(2)}`;
+      const itemsList = latestOrder.items.map(i => `• ${i.name} [${i.color}] (${i.size}) x${i.qty}`).join('<br>');
+      const itemsTextWa = latestOrder.items.map(i => `- ${i.name} [${i.color}] (${i.size}) x${i.qty}`).join('\n');
 
-      document.getElementById('toyyibBody').classList.remove('hidden');
-      document.getElementById('receiptBody').classList.add('hidden');
+      document.getElementById('tpRefNo').textContent = latestOrder.refNo;
+      document.getElementById('tpCustName').textContent = latestOrder.name;
+      document.getElementById('tpItemsSummary').innerHTML = itemsList;
+      document.getElementById('tpAmount').textContent = `RM${latestOrder.total.toFixed(2)}`;
+      document.getElementById('tpAmountGuide').textContent = `RM${latestOrder.total.toFixed(2)}`;
+
+      document.getElementById('directToyyibBtn').href = STORE_CONFIG.toyyibpayBillUrl;
+
+      const waMsg = encodeURIComponent(
+        `*TEMPAHAN TUPAI APPAREL*\n` +
+        `No. Rujukan: ${latestOrder.refNo}\n` +
+        `Nama: ${latestOrder.name}\n` +
+        `No. Tel: ${latestOrder.phone}\n` +
+        `E-mel: ${latestOrder.email}\n` +
+        `Alamat: ${latestOrder.address}\n\n` +
+        `*Item Tempahan:*\n${itemsTextWa}\n\n` +
+        `Pos: ${shipping === 0 ? 'PERCUMA' : 'RM' + shipping.toFixed(2)}\n` +
+        `*Jumlah Bayaran: RM${latestOrder.total.toFixed(2)}*\n\n` +
+        `_(Sila lampirkan resit bayaran ToyyibPay anda di sini)_`
+      );
+      document.getElementById('whatsappOrderBtn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${waMsg}`;
+
       closeBagDrawer();
       document.getElementById('toyyibModal').classList.remove('hidden');
     }
 
-    function confirmSimulatedPayment() {
-      const bank = document.getElementById('fpxBank').value;
-      document.getElementById('toyyibBody').classList.add('hidden');
-      document.getElementById('receiptBody').classList.remove('hidden');
-
-      document.getElementById('recRef').textContent = `No. Rujukan: ${latestOrder.refNo} (${bank})`;
-      const itemsText = latestOrder.items.map(i => `${i.name} [${i.color}] (${i.size}) x${i.qty}`).join(', ');
-
-      document.getElementById('recDetails').innerHTML = `
-        <p><strong>Nama:</strong> ${latestOrder.name}</p>
-        <p><strong>No. Telefon:</strong> ${latestOrder.phone}</p>
-        <p><strong>Alamat:</strong> ${latestOrder.address}</p>
-        <p><strong>Pesanan:</strong> ${itemsText}</p>
-        <p class="text-sm font-bold pt-2 border-t border-neutral-200">Jumlah Dibayar: RM${latestOrder.total.toFixed(2)}</p>
-      `;
-
-      const waMsg = encodeURIComponent(
-        `*TEMPAHAN BAHARU TUPAI APPAREL*\n` +
-        `No. Rujukan: ${latestOrder.refNo}\n` +
-        `Nama: ${latestOrder.name}\n` +
-        `No. Tel: ${latestOrder.phone}\n` +
-        `Alamat: ${latestOrder.address}\n` +
-        `Item: ${itemsText}\n` +
-        `Jumlah Bayaran: RM${latestOrder.total.toFixed(2)} (FPX ${bank})`
-      );
-      document.getElementById('whatsappOrderBtn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${waMsg}`;
+    function copyExactAmount() {
+      if (!latestOrder) return;
+      navigator.clipboard.writeText(latestOrder.total.toFixed(2));
     }
 
     function finishOrder() {
