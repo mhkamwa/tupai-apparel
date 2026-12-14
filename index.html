@@ -135,7 +135,7 @@
     </div>
   </footer>
 
-  <!-- Slide-out Bag & Checkout Drawer -->
+  <!-- Slide-out Bag & Address-Only Checkout Drawer -->
   <div id="bagBackdrop" onclick="closeBagDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
   <aside id="bagDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between">
@@ -153,23 +153,11 @@
     <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
       <div id="bagItemsContainer" class="space-y-4"></div>
 
+      <!-- Simplified Shipping Address Form (Address, Postcode & State Only) -->
       <form id="checkoutForm" onsubmit="proceedToToyyibPay(event)" class="hidden pt-5 border-t border-neutral-200 space-y-4">
-        <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Maklumat Penghantaran</h3>
-        
         <div>
-          <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">Nama Penuh *</label>
-          <input type="text" id="custName" required placeholder="Contoh: Ahmad bin Ali" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-black focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">No. Telefon *</label>
-            <input type="tel" id="custPhone" required placeholder="0123456789" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-black focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">E-mel *</label>
-            <input type="email" id="custEmail" required placeholder="nama@email.com" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-black focus:outline-none" />
-          </div>
+          <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Alamat Penghantaran</h3>
+          <p class="text-[11px] text-neutral-500 mt-1">Nama, no. telefon & e-mel akan diisi terus di halaman pembayaran ToyyibPay.</p>
         </div>
 
         <div>
@@ -241,8 +229,8 @@
       <div class="p-6 space-y-4">
         <div class="bg-neutral-50 border border-neutral-200 p-4 text-xs space-y-2">
           <div class="flex justify-between"><span class="text-neutral-500">No. Rujukan:</span><span id="tpRefNo" class="font-mono font-semibold">-</span></div>
-          <div class="flex justify-between"><span class="text-neutral-500">Pelanggan:</span><span id="tpCustName" class="font-medium">-</span></div>
-          <div id="tpItemsSummary" class="text-neutral-600 pt-1 border-t border-neutral-200"></div>
+          <div><span class="text-neutral-500">Alamat Pos:</span> <span id="tpAddress" class="font-medium">-</span></div>
+          <div id="tpItemsSummary" class="text-neutral-600 pt-1.5 border-t border-neutral-200"></div>
           <div class="flex items-center justify-between text-base font-bold pt-2 border-t border-neutral-200">
             <span>Jumlah Perlu Dibayar:</span>
             <div class="flex items-center gap-2">
@@ -256,7 +244,7 @@
 
         <div class="text-xs text-neutral-600 space-y-1.5 bg-amber-50 border border-amber-200 p-3.5">
           <p class="font-semibold text-amber-900">Langkah Pembayaran Pantas:</p>
-          <p>1. Klik butang <strong>Bayar di ToyyibPay</strong> di bawah dan masukkan jumlah tepat <strong id="tpAmountGuide" class="text-black">RM0.00</strong>.</p>
+          <p>1. Klik <strong>Bayar di ToyyibPay</strong> dan masukkan jumlah tepat <strong id="tpAmountGuide" class="text-black">RM0.00</strong> berserta maklumat anda.</p>
           <p>2. Selepas selesai bayar, klik <strong>Hantar Butiran ke WhatsApp</strong> untuk pengesahan pengeposan.</p>
         </div>
 
@@ -563,9 +551,6 @@
 
       latestOrder = {
         refNo,
-        name: document.getElementById('custName').value.trim(),
-        phone: document.getElementById('custPhone').value.trim(),
-        email: document.getElementById('custEmail').value.trim(),
         address: `${document.getElementById('custAddress').value.trim()}, ${document.getElementById('custPostcode').value.trim()} ${document.getElementById('custState').value}`,
         items: [...bag],
         subtotal,
@@ -577,7 +562,7 @@
       const itemsTextWa = latestOrder.items.map(i => `- ${i.name} [${i.color}] (${i.size}) x${i.qty}`).join('\n');
 
       document.getElementById('tpRefNo').textContent = latestOrder.refNo;
-      document.getElementById('tpCustName').textContent = latestOrder.name;
+      document.getElementById('tpAddress').textContent = latestOrder.address;
       document.getElementById('tpItemsSummary').innerHTML = itemsList;
       document.getElementById('tpAmount').textContent = `RM${latestOrder.total.toFixed(2)}`;
       document.getElementById('tpAmountGuide').textContent = `RM${latestOrder.total.toFixed(2)}`;
@@ -587,10 +572,7 @@
       const waMsg = encodeURIComponent(
         `*TEMPAHAN TUPAI APPAREL*\n` +
         `No. Rujukan: ${latestOrder.refNo}\n` +
-        `Nama: ${latestOrder.name}\n` +
-        `No. Tel: ${latestOrder.phone}\n` +
-        `E-mel: ${latestOrder.email}\n` +
-        `Alamat: ${latestOrder.address}\n\n` +
+        `Alamat Penghantaran: ${latestOrder.address}\n\n` +
         `*Item Tempahan:*\n${itemsTextWa}\n\n` +
         `Pos: ${shipping === 0 ? 'PERCUMA' : 'RM' + shipping.toFixed(2)}\n` +
         `*Jumlah Bayaran: RM${latestOrder.total.toFixed(2)}*\n\n` +
