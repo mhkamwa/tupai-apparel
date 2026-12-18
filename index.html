@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TUPAI APPAREL — MH01 Premium Polo LUXEBLEND</title>
-  <link rel="icon" type="image/png" href="logo-tupai.png" />
+  <link rel="icon" type="image/png" href="Asset 1.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,8 @@
       </div>
 
       <a href="#" class="flex items-center justify-center">
-        <img id="headerLogo" src="logo-tupai.png" alt="TUPAI Apparel" class="h-12 sm:h-14 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');" />
-        <span id="logoTextFallback" class="hidden text-xl sm:text-2xl font-bold tracking-[0.25em] uppercase text-center">TUPAI APPAREL</span>
+        <img id="headerLogo" src="Asset 1.png" alt="Tupai Apparel" class="h-7 sm:h-8 w-auto object-contain" onerror="handleLogoError(this, 'header')" />
+        <span id="logoTextFallback" class="hidden text-xl sm:text-2xl font-bold tracking-[0.15em] text-center">Tupai<span class="font-light text-neutral-400">apparel</span></span>
       </a>
 
       <div class="flex items-center justify-end">
@@ -128,7 +128,7 @@
   <!-- Footer -->
   <footer class="bg-black text-white mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <img id="footerLogo" src="logo-tupai.png" alt="TUPAI Apparel" class="h-11 w-auto object-contain brightness-0 invert" onerror="this.style.display='none'" />
+      <img id="footerLogo" src="Asset 1.png" alt="Tupai Apparel" class="h-7 w-auto object-contain brightness-0 invert" onerror="handleLogoError(this, 'footer')" />
       <p class="text-xs tracking-[0.15em] text-neutral-400 text-center sm:text-right">
         © 2026 Anwars Studio. Hak Cipta Terpelihara.
       </p>
@@ -349,7 +349,6 @@
     const STORE_CONFIG = {
       whatsappNumber: '60183458687',
       fallbackToyyibUrl: 'https://toyyibpay.com/Tempahan-TUPAI-Apparel-MH01',
-      // Tampal Web App URL Google Apps Script anda di bawah apabila siap untuk Auto-Tally RM:
       appsScriptUrl: ''
     };
 
@@ -383,6 +382,18 @@
       renderColors();
       renderSizes();
       renderBag();
+    }
+
+    function handleLogoError(imgEl, position) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = 'true';
+        imgEl.src = 'logo-tupai.png';
+      } else {
+        imgEl.style.display = 'none';
+        if (position === 'header') {
+          document.getElementById('logoTextFallback').classList.remove('hidden');
+        }
+      }
     }
 
     function renderColors() {
@@ -556,7 +567,6 @@
 
       let finalPaymentUrl = STORE_CONFIG.fallbackToyyibUrl;
 
-      // Jika Apps Script URL sudah diisi, jana bil Auto-Tally di ToyyibPay
       if (STORE_CONFIG.appsScriptUrl && STORE_CONFIG.appsScriptUrl.startsWith('https://')) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Menjana Bil ToyyibPay...';
