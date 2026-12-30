@@ -2,647 +2,723 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TUPAI APPAREL — MH01 Premium Polo LUXEBLEND</title>
-  <link rel="icon" type="image/png" href="Asset 1.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TUPAI APPAREL — Official Store</title>
   <style>
-    body { font-family: 'Inter', sans-serif; color: #111111; background-color: #FFFFFF; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-</head>
-<body class="antialiased selection:bg-black selection:text-white">
-
-  <!-- Announcement Bar -->
-  <div class="bg-black text-white text-[11px] tracking-[0.2em] uppercase text-center py-2.5 px-4">
-    Penghantaran Percuma Seluruh Malaysia Untuk Pembelian RM150 Ke Atas
-  </div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 grid grid-cols-3 items-center">
-      <div>
-        <span class="hidden sm:inline text-[11px] uppercase tracking-[0.2em] text-neutral-500">Katalog Rasmi</span>
-      </div>
-
-      <a href="#" class="flex items-center justify-center">
-        <img id="headerLogo" src="Asset 1.png" alt="Tupai Apparel" class="h-7 sm:h-8 w-auto object-contain" onerror="handleLogoError(this, 'header')" />
-        <span id="logoTextFallback" class="hidden text-xl sm:text-2xl font-bold tracking-[0.15em] text-center">Tupai<span class="font-light text-neutral-400">apparel</span></span>
-      </a>
-
-      <div class="flex items-center justify-end">
-        <button onclick="openBagDrawer()" class="relative flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium border border-black px-4 py-2.5 hover:bg-black hover:text-white transition">
-          <span>Bag</span>
-          <span id="bagCountBadge" class="bg-black text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Single Product Showcase -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-      
-      <!-- Left: Product Image Gallery -->
-      <div class="lg:col-span-6">
-        <div class="relative aspect-square bg-neutral-100 overflow-hidden border border-neutral-200 group">
-          <img 
-            id="mainProductImg" 
-            src="polo-mh01.jpg" 
-            alt="MH01 Premium Polo LUXEBLEND" 
-            onclick="openZoomModal()"
-            class="w-full h-full object-cover object-center cursor-zoom-in transition duration-500 group-hover:scale-[1.02]"
-            onerror="handleProductImgError(this)"
-          />
-          <div id="productSvgFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-neutral-100 p-8 text-center">
-            <svg class="w-48 h-48 text-[#1B2A4A]" viewBox="0 0 200 200" fill="currentColor">
-              <path d="M60 35 L82 25 C90 35 110 35 118 25 L140 35 L175 65 L155 90 L140 78 L140 175 L60 175 L60 78 L45 90 L25 65 Z"/>
-            </svg>
-          </div>
-
-          <button type="button" onclick="openZoomModal()" aria-label="Zum gambar" title="Zum gambar" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur p-2.5 text-black border border-neutral-200 hover:bg-black hover:text-white transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15zM10.5 7.5v6m-3-3h6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Right: Product Details & Purchase Controls -->
-      <div class="lg:col-span-6 flex flex-col justify-center">
-        <div class="border-b border-neutral-200 pb-6">
-          <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-500 mb-2">Edisi Teras • Kod MH01</p>
-          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-black uppercase">MH01 Premium Polo LUXEBLEND</h1>
-          <p class="text-xl sm:text-2xl font-medium text-black mt-3">RM39.90</p>
-        </div>
-
-        <!-- Color Selection -->
-        <div class="py-6 border-b border-neutral-200">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Warna</span>
-            <span id="selectedColorLabel" class="text-xs font-semibold uppercase tracking-[0.1em]">Navy</span>
-          </div>
-          <div id="colorPickerGrid" class="flex flex-wrap items-center gap-3"></div>
-        </div>
-
-        <!-- Size Selection & Size Chart Button -->
-        <div class="py-6 border-b border-neutral-200">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs uppercase tracking-[0.15em] text-neutral-500">Pilih Saiz</span>
-            <button onclick="openSizeChartModal()" class="text-xs text-neutral-500 hover:text-black underline tracking-wide flex items-center gap-1">
-              <span>Carta Saiz</span>
-            </button>
-          </div>
-          <div id="sizeGrid" class="grid grid-cols-5 gap-2"></div>
-        </div>
-
-        <!-- Quantity & Add to Bag -->
-        <div class="py-6 space-y-4">
-          <div class="flex items-center gap-4">
-            <div class="flex items-center border border-neutral-300 h-12">
-              <button type="button" onclick="adjustQty(-1)" class="w-11 h-full flex items-center justify-center text-lg hover:bg-neutral-100 transition">−</button>
-              <span id="productQty" class="w-12 text-center text-sm font-medium">1</span>
-              <button type="button" onclick="adjustQty(1)" class="w-11 h-full flex items-center justify-center text-lg hover:bg-neutral-100 transition">+</button>
-            </div>
-            <button type="button" onclick="addToBag()" class="flex-1 h-12 bg-black text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-800 transition">
-              Add to Bag — RM<span id="btnTotalPrice">39.90</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Spec Notes -->
-        <div class="pt-4 space-y-2.5 text-xs text-neutral-600 leading-relaxed">
-          <p>• Fabrik <strong class="text-black font-medium">LUXEBLEND</strong> bernafas, lembut, dan tidak mudah berkedut.</p>
-          <p>• Potongan kemas moden sesuai untuk gaya kasual mahupun korporat.</p>
-          <p>• Pilihan saiz lengkap daripada <strong class="text-black font-medium">XS hingga 7XL</strong>.</p>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-black text-white mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <img id="footerLogo" src="Asset 1.png" alt="Tupai Apparel" class="h-7 w-auto object-contain brightness-0 invert" onerror="handleLogoError(this, 'footer')" />
-      <p class="text-xs tracking-[0.15em] text-neutral-400 text-center sm:text-right">
-        © 2026 Anwars Studio. Hak Cipta Terpelihara.
-      </p>
-    </div>
-  </footer>
-
-  <!-- Slide-out Bag & Address-Only Checkout Drawer -->
-  <div id="bagBackdrop" onclick="closeBagDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
-  <aside id="bagDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    <div class="px-6 py-5 border-b border-neutral-200 flex items-center justify-between">
-      <h2 class="text-xs uppercase tracking-[0.2em] font-semibold">Beg Beli-Belah (<span id="drawerBagCount">0</span>)</h2>
-      <button onclick="closeBagDrawer()" class="text-neutral-500 hover:text-black text-xl leading-none">&times;</button>
-    </div>
-
-    <div class="bg-neutral-50 px-6 py-3 border-b border-neutral-200">
-      <p id="shippingBannerText" class="text-[11px] text-neutral-700 tracking-wide">Tambah RM150.00 lagi untuk penghantaran percuma.</p>
-      <div class="w-full bg-neutral-200 h-1 mt-2 overflow-hidden">
-        <div id="shippingProgressBar" class="bg-black h-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-    </div>
-
-    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-      <div id="bagItemsContainer" class="space-y-4"></div>
-
-      <!-- Simplified Shipping Address Form (Address, Postcode & State Only) -->
-      <form id="checkoutForm" onsubmit="proceedToToyyibPay(event)" class="hidden pt-5 border-t border-neutral-200 space-y-4">
-        <div>
-          <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Alamat Penghantaran</h3>
-          <p class="text-[11px] text-neutral-500 mt-1">Nama, no. telefon & e-mel akan diisi terus di halaman pembayaran ToyyibPay.</p>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">Alamat Lengkap *</label>
-          <textarea id="custAddress" required rows="2" placeholder="No. Rumah, Jalan, Taman / Kampung" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-black focus:outline-none"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">Poskod *</label>
-            <input type="text" id="custPostcode" required placeholder="43300" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-black focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1">Negeri *</label>
-            <select id="custState" onchange="renderBag()" class="w-full border border-neutral-300 px-3 py-2.5 text-sm bg-white focus:border-black focus:outline-none">
-              <option value="Selangor">Selangor</option>
-              <option value="Kuala Lumpur">Kuala Lumpur</option>
-              <option value="Putrajaya">Putrajaya</option>
-              <option value="Johor">Johor</option>
-              <option value="Kedah">Kedah</option>
-              <option value="Kelantan">Kelantan</option>
-              <option value="Melaka">Melaka</option>
-              <option value="Negeri Sembilan">Negeri Sembilan</option>
-              <option value="Pahang">Pahang</option>
-              <option value="Perak">Perak</option>
-              <option value="Perlis">Perlis</option>
-              <option value="Pulau Pinang">Pulau Pinang</option>
-              <option value="Terengganu">Terengganu</option>
-              <option value="Sabah">Sabah</option>
-              <option value="Sarawak">Sarawak</option>
-              <option value="Labuan">Labuan</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="bg-neutral-50 p-4 border border-neutral-200 space-y-2 text-xs">
-          <div class="flex justify-between text-neutral-600">
-            <span>Subjumlah</span>
-            <span id="summarySubtotal">RM0.00</span>
-          </div>
-          <div class="flex justify-between text-neutral-600">
-            <span>Kos Penghantaran</span>
-            <span id="summaryShipping">RM8.00</span>
-          </div>
-          <div class="flex justify-between text-sm font-semibold text-black pt-2 border-t border-neutral-200">
-            <span>Jumlah Bayaran</span>
-            <span id="summaryGrandTotal">RM0.00</span>
-          </div>
-        </div>
-
-        <button type="submit" id="paySubmitBtn" class="w-full py-3.5 bg-black text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-neutral-800 transition">
-          Bayar ke ToyyibPay
-        </button>
-      </form>
-    </div>
-  </aside>
-
-  <!-- ToyyibPay & WhatsApp Confirmation Modal -->
-  <div id="toyyibModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md border border-neutral-200 shadow-2xl overflow-hidden">
-      <div class="bg-[#0B2239] text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <p class="text-[10px] uppercase tracking-widest text-sky-300">Ringkasan & Pembayaran</p>
-          <h3 class="text-base font-bold tracking-wide">TUPAI APPAREL • toyyibPay</h3>
-        </div>
-        <button onclick="closeToyyibModal()" class="text-white/70 hover:text-white text-xl">&times;</button>
-      </div>
-
-      <div class="p-6 space-y-4">
-        <div class="bg-neutral-50 border border-neutral-200 p-4 text-xs space-y-2">
-          <div class="flex justify-between"><span class="text-neutral-500">No. Rujukan:</span><span id="tpRefNo" class="font-mono font-semibold">-</span></div>
-          <div><span class="text-neutral-500">Alamat Pos:</span> <span id="tpAddress" class="font-medium">-</span></div>
-          <div id="tpItemsSummary" class="text-neutral-600 pt-1.5 border-t border-neutral-200"></div>
-          <div class="flex items-center justify-between text-base font-bold pt-2 border-t border-neutral-200">
-            <span>Jumlah Perlu Dibayar:</span>
-            <span id="tpAmount" class="text-black">RM0.00</span>
-          </div>
-        </div>
-
-        <div class="space-y-2.5 pt-1">
-          <a id="directToyyibBtn" href="https://toyyibpay.com/Tempahan-TUPAI-Apparel-MH01" target="_blank" class="block w-full text-center py-3.5 bg-[#0B2239] text-white text-xs uppercase tracking-[0.15em] font-semibold hover:opacity-95 transition">
-            1. Teruskan Bayar di ToyyibPay &rarr;
-          </a>
-          <a id="whatsappOrderBtn" href="#" target="_blank" class="block w-full text-center py-3.5 bg-emerald-600 text-white text-xs uppercase tracking-[0.15em] font-semibold hover:bg-emerald-700 transition">
-            2. Hantar Butiran ke WhatsApp
-          </a>
-          <button type="button" onclick="finishOrder()" class="w-full py-2.5 border border-neutral-300 text-xs uppercase tracking-wider text-neutral-600 hover:bg-neutral-100">
-            Selesai & Kosongkan Beg
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Zoom Lightbox Modal -->
-  <div id="zoomModal" onclick="closeZoomModal()" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
-    <img id="zoomedImg" src="polo-mh01.jpg" alt="MH01 Premium Polo LUXEBLEND" class="max-h-[90vh] max-w-[90vw] object-contain" />
-  </div>
-
-  <!-- Size Chart Modal -->
-  <div id="sizeChartModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-2xl border border-neutral-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
-        <h3 class="text-xs uppercase tracking-[0.2em] font-semibold">Carta Saiz • MH01 LUXEBLEND</h3>
-        <button onclick="closeSizeChartModal()" class="text-xl text-neutral-500 hover:text-black leading-none">&times;</button>
-      </div>
-
-      <div class="p-6 overflow-y-auto">
-        <p class="text-xs text-neutral-500 mb-4">*Semua ukuran adalah dalam unit inci (Inch) dengan toleransi ±0.5 inci.</p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-neutral-300 text-neutral-600 uppercase tracking-wider bg-neutral-50">
-                <th class="py-2.5 px-3">SIZE (INCH)</th>
-                <th class="py-2.5 px-3">XS</th>
-                <th class="py-2.5 px-3">S</th>
-                <th class="py-2.5 px-3">M</th>
-                <th class="py-2.5 px-3">L</th>
-                <th class="py-2.5 px-3">XL</th>
-                <th class="py-2.5 px-3">XXL</th>
-                <th class="py-2.5 px-3">3XL</th>
-                <th class="py-2.5 px-3">5XL</th>
-                <th class="py-2.5 px-3">7XL</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-neutral-200">
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Chest</td>
-                <td class="py-2.5 px-3">36"</td>
-                <td class="py-2.5 px-3">38"</td>
-                <td class="py-2.5 px-3">40"</td>
-                <td class="py-2.5 px-3">42"</td>
-                <td class="py-2.5 px-3">44"</td>
-                <td class="py-2.5 px-3">46"</td>
-                <td class="py-2.5 px-3">48"</td>
-                <td class="py-2.5 px-3">51"</td>
-                <td class="py-2.5 px-3">54"</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Length</td>
-                <td class="py-2.5 px-3">24.0"</td>
-                <td class="py-2.5 px-3">24.5"</td>
-                <td class="py-2.5 px-3">25.5"</td>
-                <td class="py-2.5 px-3">26.5"</td>
-                <td class="py-2.5 px-3">27.5"</td>
-                <td class="py-2.5 px-3">28.5"</td>
-                <td class="py-2.5 px-3">29.5"</td>
-                <td class="py-2.5 px-3">30.5"</td>
-                <td class="py-2.5 px-3">31.5"</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Shoulder</td>
-                <td class="py-2.5 px-3">16.0"</td>
-                <td class="py-2.5 px-3">17.0"</td>
-                <td class="py-2.5 px-3">17.5"</td>
-                <td class="py-2.5 px-3">18.0"</td>
-                <td class="py-2.5 px-3">18.5"</td>
-                <td class="py-2.5 px-3">19.0"</td>
-                <td class="py-2.5 px-3">19.5"</td>
-                <td class="py-2.5 px-3">20.5"</td>
-                <td class="py-2.5 px-3">21.5"</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-semibold text-neutral-700 bg-neutral-50">Sleeve</td>
-                <td class="py-2.5 px-3">7.0"</td>
-                <td class="py-2.5 px-3">7.5"</td>
-                <td class="py-2.5 px-3">8.0"</td>
-                <td class="py-2.5 px-3">8.5"</td>
-                <td class="py-2.5 px-3">9.0"</td>
-                <td class="py-2.5 px-3">9.5"</td>
-                <td class="py-2.5 px-3">10.0"</td>
-                <td class="py-2.5 px-3">10.5"</td>
-                <td class="py-2.5 px-3">11.0"</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex justify-end">
-        <button onclick="closeSizeChartModal()" class="px-5 py-2 bg-black text-white text-xs uppercase tracking-wider font-medium hover:bg-neutral-800 transition">
-          Faham
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORE_CONFIG = {
-      whatsappNumber: '60183458687',
-      fallbackToyyibUrl: 'https://toyyibpay.com/Tempahan-TUPAI-Apparel-MH01',
-      appsScriptUrl: ''
-    };
-
-    const COLORS = [
-      { name: 'White', hex: '#FFFFFF', isLight: true },
-      { name: 'Light Grey', hex: '#D1D5DB', isLight: true },
-      { name: 'Red', hex: '#991B1B', isLight: false },
-      { name: 'Maroon', hex: '#6E1E2B', isLight: false },
-      { name: 'Sea Blue', hex: '#0284C7', isLight: false },
-      { name: 'Navy', hex: '#1E293B', isLight: false },
-      { name: 'Dark Grey', hex: '#374151', isLight: false },
-      { name: 'Black', hex: '#0F172A', isLight: false }
-    ];
-
-    const PRODUCT = {
-      id: 'MH01',
-      name: 'MH01 Premium Polo LUXEBLEND',
-      price: 39.90,
-      imgSrc: 'polo-mh01.jpg'
-    };
-
-    const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '5XL', '7XL'];
-
-    let selectedColor = COLORS[5];
-    let selectedSize = 'L';
-    let currentQty = 1;
-    let bag = [];
-    let latestOrder = null;
-
-    function init() {
-      renderColors();
-      renderSizes();
-      renderBag();
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --accent: #000000;
     }
 
-    function handleLogoError(imgEl, position) {
-      if (!imgEl.dataset.triedFallback) {
-        imgEl.dataset.triedFallback = 'true';
-        imgEl.src = 'logo-tupai.png';
-      } else {
-        imgEl.style.display = 'none';
-        if (position === 'header') {
-          document.getElementById('logoTextFallback').classList.remove('hidden');
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .bag-btn {
+      background: none;
+      border: 1px solid var(--text);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
       }
     }
 
-    function renderColors() {
-      const container = document.getElementById('colorPickerGrid');
-      container.innerHTML = COLORS.map(col => `
-        <button 
-          type="button" 
-          onclick="selectColor('${col.name}')"
-          class="w-9 h-9 rounded-full relative transition focus:outline-none ${
-            selectedColor.name === col.name ? 'ring-2 ring-offset-2 ring-black scale-110' : 'hover:scale-105'
-          } ${col.isLight ? 'border border-neutral-300' : ''}"
-          style="background-color: ${col.hex};"
-          title="${col.name}">
-        </button>
-      `).join('');
-      document.getElementById('selectedColorLabel').textContent = selectedColor.name;
+    .product-visual {
+      background: #f7f7f7;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+      border: 1px solid var(--border);
+      text-align: center;
     }
 
-    function selectColor(colorName) {
-      selectedColor = COLORS.find(c => c.name === colorName);
-      renderColors();
+    .product-code {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
-    function renderSizes() {
-      const grid = document.getElementById('sizeGrid');
-      grid.innerHTML = SIZES.map(size => `
-        <button type="button" onclick="selectSize('${size}')"
-          class="h-11 text-xs font-medium tracking-wider border transition ${
-            selectedSize === size 
-              ? 'border-black bg-black text-white' 
-              : 'border-neutral-300 text-black hover:border-black'
-          }">
-          ${size}
+    .product-name {
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 10px 0;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 24px 0;
+    }
+
+    .label-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 18px 0 8px;
+      display: block;
+    }
+
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .size-btn {
+      padding: 11px 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .size-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      border: 1px solid var(--border);
+    }
+
+    .qty-box button {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .qty-box span {
+      width: 42px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 22px;
+    }
+
+    .primary-btn:disabled {
+      background: #777777;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 13px;
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Drawer Bag */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 100;
+      transition: right 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+
+    .bag-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .remove-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 4px;
+    }
+
+    .checkout-form {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--text);
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      font-size: 16px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--text);
+    }
+
+    .shipping-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="brand-title">TUPAI APPAREL</h1>
+    <button type="button" class="bag-btn" onclick="toggleBag(true)">Bag (<span id="bag-count">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <div class="product-grid">
+      <div class="product-visual">
+        <div class="product-code">MH01 • LUXEBLEND SERIES</div>
+        <div style="font-size: 1.3rem; font-weight: 700; letter-spacing: 0.16em; margin: 16px 0;">TUPAI APPAREL</div>
+        <div id="selected-color-display" style="font-size: 0.8rem; color: #555555; text-transform: uppercase; letter-spacing: 0.1em;">Warna: Navy Blue</div>
+      </div>
+
+      <div>
+        <div class="product-code">Kod Produk: MH01</div>
+        <h2 class="product-name">MH01 Premium Polo LUXEBLEND</h2>
+        <p class="product-price">RM 39.90</p>
+        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">
+          Fabrik campuran premium LUXEBLEND yang ringan, sejuk, dan kemas untuk kegunaan harian atau korporat. Penghantaran percuma untuk pembelian melebihi RM150.
+        </p>
+
+        <span class="label-title">Pilih Warna</span>
+        <div class="swatch-grid" id="color-options"></div>
+
+        <span class="label-title">Pilih Saiz</span>
+        <div class="size-grid" id="size-options"></div>
+
+        <span class="label-title">Kuantiti</span>
+        <div class="qty-row">
+          <div class="qty-box">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <span id="product-qty">1</span>
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="addToBag()">Add to Bag</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="backdrop" onclick="toggleBag(false)"></div>
+  <aside class="bag-drawer" id="bag-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" class="close-btn" onclick="toggleBag(false)">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="bag-items-list"></div>
+
+      <div class="checkout-form" id="checkout-section" style="display:none;">
+        <div class="form-field">
+          <label>Nama Penuh Penerima *</label>
+          <input type="text" id="custName" placeholder="Nama penuh anda" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-field">
+          <label>No. Telefon (WhatsApp) *</label>
+          <input type="tel" id="custPhone" placeholder="Contoh: 0123456789" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-field">
+          <label>Emel (Untuk Resit ToyyibPay) *</label>
+          <input type="email" id="custEmail" placeholder="contoh@emel.com" oninput="saveCustomerInfo()" />
+        </div>
+
+        <div class="form-field">
+          <label>Kawasan Penghantaran *</label>
+          <select id="shippingRegion" onchange="saveCustomerInfo(); renderBag();">
+            <option value="semenanjung">Semenanjung Malaysia (RM 8.00)</option>
+            <option value="sabah_sarawak">Sabah & Sarawak (RM 15.00)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Alamat Penghantaran Lengkap *</label>
+          <textarea id="custAddress" rows="3" placeholder="No. Rumah, Jalan, Taman, Poskod, Bandar, Negeri" oninput="saveCustomerInfo()"></textarea>
+        </div>
+
+        <div class="summary-row">
+          <span>Subjumlah</span>
+          <span id="sum-subtotal">RM 0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Penghantaran</span>
+          <span id="sum-shipping">RM 0.00</span>
+        </div>
+        <div class="shipping-note" id="free-shipping-note"></div>
+
+        <div class="summary-total">
+          <span>Jumlah Bayaran</span>
+          <span id="sum-grand-total">RM 0.00</span>
+        </div>
+
+        <button type="button" class="primary-btn" id="btn-pay-toyyib" onclick="checkoutWithToyyibPay()">
+          Bayar Sekarang (FPX / ToyyibPay)
         </button>
-      `).join('');
-      document.getElementById('selectedSizeLabel').textContent = selectedSize;
+
+        <button type="button" class="secondary-btn" onclick="sendWhatsAppOrder()">
+          Hantar Ringkasan ke WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    © 2026 Anwars Studio. Hak Cipta Terpelihara.
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxK2A4ZOAxwgVntciZ47hp9DiCj2sK4Nc1tWtSf8rdT77ut4W9sL7fF237bchq_wxLF/exec';
+    const WHATSAPP_NUMBER = '60183458687';
+
+    const UNIT_PRICE = 39.90;
+    const COLORS = ['Navy Blue', 'Black', 'White', 'Maroon', 'Emerald Green', 'Royal Blue', 'Charcoal Grey', 'Khaki'];
+    const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '7XL'];
+
+    let selectedColor = 'Navy Blue';
+    let selectedSize = 'L';
+    let selectedQty = 1;
+    let bag = JSON.parse(localStorage.getItem('tupai_bag_v1') || '[]');
+
+    function initSelectors() {
+      const colorWrap = document.getElementById('color-options');
+      colorWrap.innerHTML = COLORS.map(c =>
+        `<button type="button" class="swatch-btn ${c === selectedColor ? 'active' : ''}" onclick="selectColor('${c}')">${c}</button>`
+      ).join('');
+
+      const sizeWrap = document.getElementById('size-options');
+      sizeWrap.innerHTML = SIZES.map(s =>
+        `<button type="button" class="size-btn ${s === selectedSize ? 'active' : ''}" onclick="selectSize('${s}')">${s}</button>`
+      ).join('');
+    }
+
+    function selectColor(color) {
+      selectedColor = color;
+      document.getElementById('selected-color-display').textContent = 'Warna: ' + color;
+      initSelectors();
     }
 
     function selectSize(size) {
       selectedSize = size;
-      renderSizes();
+      initSelectors();
     }
 
-    function adjustQty(delta) {
-      currentQty = Math.max(1, currentQty + delta);
-      document.getElementById('productQty').textContent = currentQty;
-      document.getElementById('btnTotalPrice').textContent = (PRODUCT.price * currentQty).toFixed(2);
-    }
-
-    function handleProductImgError(imgEl) {
-      imgEl.classList.add('hidden');
-      document.getElementById('productSvgFallback').classList.remove('hidden');
+    function changeQty(delta) {
+      selectedQty = Math.max(1, selectedQty + delta);
+      document.getElementById('product-qty').textContent = selectedQty;
     }
 
     function addToBag() {
-      const existingIndex = bag.findIndex(item => item.size === selectedSize && item.color === selectedColor.name);
-      if (existingIndex > -1) {
-        bag[existingIndex].qty += currentQty;
+      const existing = bag.find(item => item.color === selectedColor && item.size === selectedSize);
+      if (existing) {
+        existing.qty += selectedQty;
       } else {
         bag.push({
-          id: PRODUCT.id,
-          name: PRODUCT.name,
-          color: selectedColor.name,
-          colorHex: selectedColor.hex,
+          code: 'MH01',
+          name: 'MH01 Premium Polo LUXEBLEND',
+          color: selectedColor,
           size: selectedSize,
-          price: PRODUCT.price,
-          qty: currentQty
+          qty: selectedQty,
+          price: UNIT_PRICE
         });
       }
-      currentQty = 1;
-      document.getElementById('productQty').textContent = '1';
-      document.getElementById('btnTotalPrice').textContent = PRODUCT.price.toFixed(2);
+      saveBag();
       renderBag();
-      openBagDrawer();
+      toggleBag(true);
     }
 
-    function updateBagItemQty(index, delta) {
-      bag[index].qty += delta;
-      if (bag[index].qty <= 0) {
-        bag.splice(index, 1);
-      }
+    function removeBagItem(index) {
+      bag.splice(index, 1);
+      saveBag();
       renderBag();
+    }
+
+    function saveBag() {
+      localStorage.setItem('tupai_bag_v1', JSON.stringify(bag));
+    }
+
+    function saveCustomerInfo() {
+      const info = {
+        name: document.getElementById('custName').value,
+        phone: document.getElementById('custPhone').value,
+        email: document.getElementById('custEmail').value,
+        region: document.getElementById('shippingRegion').value,
+        address: document.getElementById('custAddress').value
+      };
+      localStorage.setItem('tupai_cust_info_v1', JSON.stringify(info));
+    }
+
+    function restoreCustomerInfo() {
+      try {
+        const info = JSON.parse(localStorage.getItem('tupai_cust_info_v1') || 'null');
+        if (!info) return;
+        if (info.name) document.getElementById('custName').value = info.name;
+        if (info.phone) document.getElementById('custPhone').value = info.phone;
+        if (info.email) document.getElementById('custEmail').value = info.email;
+        if (info.region) document.getElementById('shippingRegion').value = info.region;
+        if (info.address) document.getElementById('custAddress').value = info.address;
+      } catch (e) {}
     }
 
     function calculateTotals() {
       const subtotal = bag.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      const state = document.getElementById('custState').value;
-      const isEastMalaysia = ['Sabah', 'Sarawak', 'Labuan'].includes(state);
+      const region = document.getElementById('shippingRegion').value;
       let shipping = 0;
-      if (subtotal > 0 && subtotal < 150) {
-        shipping = isEastMalaysia ? 15.00 : 8.00;
+
+      if (subtotal > 0 && subtotal <= 150) {
+        shipping = (region === 'sabah_sarawak') ? 15.00 : 8.00;
       }
-      return { subtotal, shipping, total: subtotal + shipping };
+
+      const grandTotal = subtotal + shipping;
+      return { subtotal, shipping, grandTotal };
     }
 
     function renderBag() {
       const totalItems = bag.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('bagCountBadge').textContent = totalItems;
-      document.getElementById('drawerBagCount').textContent = totalItems;
+      document.getElementById('bag-count').textContent = totalItems;
 
-      const container = document.getElementById('bagItemsContainer');
-      const form = document.getElementById('checkoutForm');
-      const { subtotal, shipping, total } = calculateTotals();
-
-      const pct = Math.min(100, (subtotal / 150) * 100);
-      document.getElementById('shippingProgressBar').style.width = pct + '%';
-      document.getElementById('shippingBannerText').textContent = subtotal >= 150
-        ? 'Tahniah! Anda layak menerima Penghantaran Percuma.'
-        : `Tambah RM${(150 - subtotal).toFixed(2)} lagi untuk penghantaran percuma.`;
+      const listEl = document.getElementById('bag-items-list');
+      const checkoutEl = document.getElementById('checkout-section');
 
       if (bag.length === 0) {
-        container.innerHTML = `<p class="text-xs text-neutral-500 text-center py-10 uppercase tracking-widest">Beg beli-belah anda masih kosong.</p>`;
-        form.classList.add('hidden');
+        listEl.innerHTML = '<p style="font-size:0.85rem; color:#666666;">Bag anda masih kosong.</p>';
+        checkoutEl.style.display = 'none';
         return;
       }
 
-      form.classList.remove('hidden');
-
-      container.innerHTML = bag.map((item, idx) => `
-        <div class="flex gap-4 border-b border-neutral-100 pb-4">
-          <div class="w-16 h-20 relative flex-shrink-0 bg-neutral-100 border border-neutral-200 overflow-hidden">
-            <img src="${PRODUCT.imgSrc}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-            <span class="w-3 h-3 rounded-full absolute top-1.5 right-1.5 border border-white" style="background-color: ${item.colorHex};"></span>
+      checkoutEl.style.display = 'block';
+      listEl.innerHTML = bag.map((item, idx) => `
+        <div class="bag-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <span style="color:#666666; font-size:0.78rem;">Warna: ${item.color} | Saiz: ${item.size} | Qty: ${item.qty}</span><br>
+            <button type="button" class="remove-link" onclick="removeBagItem(${idx})">Buang</button>
           </div>
-          <div class="flex-1 text-xs space-y-1">
-            <p class="font-semibold uppercase">${item.name}</p>
-            <p class="text-neutral-500">Warna: ${item.color} • Saiz: <strong class="text-black">${item.size}</strong></p>
-            <p class="font-medium">RM${(item.price * item.qty).toFixed(2)}</p>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" onclick="updateBagItemQty(${idx}, -1)" class="w-6 h-6 border border-neutral-300 flex items-center justify-center">−</button>
-              <span class="w-6 text-center">${item.qty}</span>
-              <button type="button" onclick="updateBagItemQty(${idx}, 1)" class="w-6 h-6 border border-neutral-300 flex items-center justify-center">+</button>
-            </div>
-          </div>
+          <div style="font-weight:600;">RM ${(item.price * item.qty).toFixed(2)}</div>
         </div>
       `).join('');
 
-      document.getElementById('summarySubtotal').textContent = `RM${subtotal.toFixed(2)}`;
-      document.getElementById('summaryShipping').textContent = shipping === 0 ? 'PERCUMA' : `RM${shipping.toFixed(2)}`;
-      document.getElementById('summaryGrandTotal').textContent = `RM${total.toFixed(2)}`;
+      const { subtotal, shipping, grandTotal } = calculateTotals();
+      document.getElementById('sum-subtotal').textContent = 'RM ' + subtotal.toFixed(2);
+      document.getElementById('sum-shipping').textContent = shipping === 0 ? 'PERCUMA' : 'RM ' + shipping.toFixed(2);
+      document.getElementById('sum-grand-total').textContent = 'RM ' + grandTotal.toFixed(2);
+
+      const noteEl = document.getElementById('free-shipping-note');
+      if (subtotal > 150) {
+        noteEl.textContent = 'Anda layak mendapat penghantaran PERCUMA (pembelian melebihi RM150).';
+      } else {
+        const diff = (150.01 - subtotal).toFixed(2);
+        noteEl.textContent = 'Tambah RM ' + diff + ' lagi untuk penghantaran percuma.';
+      }
     }
 
-    function openBagDrawer() {
-      document.getElementById('bagBackdrop').classList.remove('hidden');
-      document.getElementById('bagDrawer').classList.remove('translate-x-full');
+    function toggleBag(open) {
+      document.getElementById('bag-drawer').classList.toggle('open', open);
+      document.getElementById('backdrop').classList.toggle('open', open);
+      if (open) renderBag();
     }
 
-    function closeBagDrawer() {
-      document.getElementById('bagBackdrop').classList.add('hidden');
-      document.getElementById('bagDrawer').classList.add('translate-x-full');
-    }
+    async function checkoutWithToyyibPay() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const region = document.getElementById('shippingRegion').value;
+      const address = document.getElementById('custAddress').value.trim();
 
-    async function proceedToToyyibPay(e) {
-      e.preventDefault();
-      const { subtotal, shipping, total } = calculateTotals();
-      const refNo = 'TPA-' + Date.now().toString().slice(-6);
-      const submitBtn = document.getElementById('paySubmitBtn');
-
-      latestOrder = {
-        refNo,
-        address: `${document.getElementById('custAddress').value.trim()}, ${document.getElementById('custPostcode').value.trim()} ${document.getElementById('custState').value}`,
-        items: [...bag],
-        subtotal,
-        shipping,
-        total: total.toFixed(2)
-      };
-
-      const itemsList = latestOrder.items.map(i => `• ${i.name} [${i.color}] (${i.size}) x${i.qty}`).join('<br>');
-      const itemsTextWa = latestOrder.items.map(i => `- ${i.name} [${i.color}] (${i.size}) x${i.qty}`).join('\n');
-      const itemsSummarySingleLine = latestOrder.items.map(i => `${i.id} [${i.color}/${i.size}] x${i.qty}`).join(', ');
-
-      let finalPaymentUrl = STORE_CONFIG.fallbackToyyibUrl;
-
-      if (STORE_CONFIG.appsScriptUrl && STORE_CONFIG.appsScriptUrl.startsWith('https://')) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Menjana Bil ToyyibPay...';
-        try {
-          const res = await fetch(STORE_CONFIG.appsScriptUrl, {
-            method: 'POST',
-            body: JSON.stringify({
-              refNo: latestOrder.refNo,
-              address: latestOrder.address,
-              itemsSummary: itemsSummarySingleLine,
-              shipping: shipping.toFixed(2),
-              total: latestOrder.total,
-              returnUrl: window.location.href
-            })
-          });
-          const data = await res.json();
-          if (data.status === 'success' && data.paymentUrl) {
-            finalPaymentUrl = data.paymentUrl;
-          }
-        } catch (err) {
-          console.error(err);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Bayar ke ToyyibPay';
-        }
+      if (!name || !phone || !email || !address) {
+        alert('Sila lengkapkan Nama, No. Telefon, Emel, dan Alamat Penghantaran sebelum membuat bayaran.');
+        return;
       }
 
-      document.getElementById('tpRefNo').textContent = latestOrder.refNo;
-      document.getElementById('tpAddress').textContent = latestOrder.address;
-      document.getElementById('tpItemsSummary').innerHTML = itemsList;
-      document.getElementById('tpAmount').textContent = `RM${latestOrder.total}`;
-      document.getElementById('directToyyibBtn').href = finalPaymentUrl;
+      saveCustomerInfo();
+      const { subtotal, shipping, grandTotal } = calculateTotals();
+      const itemsSummary = bag.map(i => `${i.code} (${i.color}, ${i.size}) x${i.qty}`).join(', ');
 
-      const waMsg = encodeURIComponent(
-        `*TEMPAHAN TUPAI APPAREL*\n` +
-        `No. Rujukan: ${latestOrder.refNo}\n` +
-        `Alamat Penghantaran: ${latestOrder.address}\n\n` +
-        `*Item Tempahan:*\n${itemsTextWa}\n\n` +
-        `Pos: ${shipping === 0 ? 'PERCUMA' : 'RM' + shipping.toFixed(2)}\n` +
-        `*Jumlah Bayaran: RM${latestOrder.total}*\n\n` +
-        `_(Sila lampirkan resit bayaran ToyyibPay anda di sini)_`
-      );
-      document.getElementById('whatsappOrderBtn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${waMsg}`;
+      const payBtn = document.getElementById('btn-pay-toyyib');
+      payBtn.disabled = true;
+      payBtn.textContent = 'Menjana Bil Pembayaran...';
 
-      closeBagDrawer();
-      document.getElementById('toyyibModal').classList.remove('hidden');
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            name: name,
+            phone: phone,
+            email: email,
+            region: region === 'sabah_sarawak' ? 'Sabah & Sarawak' : 'Semenanjung Malaysia',
+            address: address,
+            itemsSummary: itemsSummary,
+            subtotal: subtotal,
+            shipping: shipping,
+            grandTotal: grandTotal
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success' && result.paymentUrl) {
+          bag = [];
+          saveBag();
+          window.location.href = result.paymentUrl;
+        } else {
+          alert('Ralat menjana bil: ' + (result.message || 'Sila cuba sebentar lagi.'));
+          payBtn.disabled = false;
+          payBtn.textContent = 'Bayar Sekarang (FPX / ToyyibPay)';
+        }
+      } catch (err) {
+        alert('Ralat sambungan ke pelayan pembayaran: ' + err.message);
+        payBtn.disabled = false;
+        payBtn.textContent = 'Bayar Sekarang (FPX / ToyyibPay)';
+      }
     }
 
-    function finishOrder() {
-      bag = [];
-      renderBag();
-      closeToyyibModal();
+    function sendWhatsAppOrder() {
+      const name = document.getElementById('custName').value.trim() || '-';
+      const phone = document.getElementById('custPhone').value.trim() || '-';
+      const address = document.getElementById('custAddress').value.trim() || '-';
+      const { subtotal, shipping, grandTotal } = calculateTotals();
+
+      const lines = [
+        '*TEMPAHAN BARU — TUPAI APPAREL*',
+        'Nama: ' + name,
+        'No. Tel: ' + phone,
+        'Alamat: ' + address,
+        '--------------------------------',
+        ...bag.map((i, idx) => `${idx + 1}. ${i.name} (${i.color} / ${i.size}) x${i.qty} = RM ${(i.price * i.qty).toFixed(2)}`),
+        '--------------------------------',
+        'Subjumlah: RM ' + subtotal.toFixed(2),
+        'Pos: ' + (shipping === 0 ? 'PERCUMA' : 'RM ' + shipping.toFixed(2)),
+        '*JUMLAH: RM ' + grandTotal.toFixed(2) + '*'
+      ];
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
     }
 
-    function closeToyyibModal() {
-      document.getElementById('toyyibModal').classList.add('hidden');
-    }
-
-    function openSizeChartModal() {
-      document.getElementById('sizeChartModal').classList.remove('hidden');
-    }
-
-    function closeSizeChartModal() {
-      document.getElementById('sizeChartModal').classList.add('hidden');
-    }
-
-    function openZoomModal() {
-      document.getElementById('zoomedImg').src = PRODUCT.imgSrc;
-      document.getElementById('zoomModal').classList.remove('hidden');
-    }
-
-    function closeZoomModal() {
-      document.getElementById('zoomModal').classList.add('hidden');
-    }
-
-    init();
+    initSelectors();
+    restoreCustomerInfo();
+    renderBag();
   </script>
 </body>
 </html>
