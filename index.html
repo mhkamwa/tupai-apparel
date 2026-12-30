@@ -92,7 +92,6 @@
       padding: 28px 20px 64px;
     }
 
-    /* Filter & Search Bar */
     .catalog-controls {
       display: flex;
       justify-content: space-between;
@@ -140,7 +139,6 @@
       font-family: inherit;
     }
 
-    /* Catalog Grid */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -229,7 +227,6 @@
       margin: 0;
     }
 
-    /* Product Detail View */
     .back-link {
       background: none;
       border: none;
@@ -284,6 +281,7 @@
       max-height: 100%;
       object-fit: contain;
       cursor: zoom-in;
+      transition: opacity 0.18s ease;
     }
 
     .visual-footer {
@@ -469,7 +467,6 @@
       margin-top: 10px;
     }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -530,7 +527,6 @@
       text-transform: uppercase;
     }
 
-    /* Drawer Bag */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -720,7 +716,7 @@
               src="mh01.png"
               alt="Produk TUPAI Apparel"
               onclick="openZoomModal()"
-              onerror="handleImgFallback(this)"
+              onerror="handleDetailImgFallback(this)"
             />
           </div>
           <div class="visual-footer">
@@ -891,7 +887,6 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxK2A4ZOAxwgVntciZ47hp9DiCj2sK4Nc1tWtSf8rdT77ut4W9sL7fF237bchq_wxLF/exec';
     const WHATSAPP_NUMBER = '60183458687';
 
-    // Produk sandaran awal sementara katalog dari Google Sheets dimuatkan
     const FALLBACK_PRODUCTS = [
       {
         code: 'MH01',
@@ -914,7 +909,45 @@
     let selectedQty = 1;
     let bag = JSON.parse(localStorage.getItem('tupai_bag_v1') || '[]');
 
-    function handleImgFallback(imgEl) {
+    // Jana nama fail gambar mengikut Kod Produk & Warna (contoh: mh01-black.png)
+    function getColorImageCandidates(prod, color) {
+      const slugCode = String(prod.code || 'item').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const slugColor = String(color || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const mainImg = prod.image || 'mh01.png';
+      const extMatch = mainImg.match(/\.(png|jpg|jpeg|webp)$/i);
+      const ext = extMatch ? extMatch[0].toLowerCase() : '.png';
+
+      if (!slugColor || slugColor === 'standard') {
+        return [mainImg];
+      }
+      return [
+        `${slugCode}-${slugColor}${ext}`,
+        `${slugCode}-${slugColor}.jpg`,
+        mainImg
+      ];
+    }
+
+    function applyProductColorImage(prod, color) {
+      const imgEl = document.getElementById('detail-img');
+      if (!imgEl || !prod) return;
+      const candidates = getColorImageCandidates(prod, color);
+      imgEl.dataset.candidates = JSON.stringify(candidates);
+      imgEl.dataset.step = '0';
+      imgEl.src = candidates[0];
+    }
+
+    function handleDetailImgFallback(imgEl) {
+      try {
+        const candidates = JSON.parse(imgEl.dataset.candidates || '[]');
+        const nextStep = (parseInt(imgEl.dataset.step || '0', 10)) + 1;
+        if (nextStep < candidates.length) {
+          imgEl.dataset.step = String(nextStep);
+          imgEl.src = candidates[nextStep];
+        }
+      } catch (e) {}
+    }
+
+    function handleCardImgFallback(imgEl) {
       if (!imgEl.dataset.fallback) {
         imgEl.dataset.fallback = '1';
         imgEl.src = 'mh01.png';
@@ -928,15 +961,13 @@
         const data = await res.json();
         if (data.status === 'success' && Array.isArray(data.products) && data.products.length > 0) {
           allProducts = data.products;
-          statusEl.style.display = 'none';
         } else {
           allProducts = FALLBACK_PRODUCTS;
-          statusEl.style.display = 'none';
         }
       } catch (err) {
         allProducts = FALLBACK_PRODUCTS;
-        statusEl.style.display = 'none';
       }
+      statusEl.style.display = 'none';
       buildCategoryTabs();
       renderCatalog();
     }
@@ -985,7 +1016,7 @@
           <div class="product-card" onclick="openProductDetail('${escapeAttr(p.code)}')">
             <div class="card-thumb">
               ${isSoldOut ? '<span class="sold-out-tag">Sold Out</span>' : ''}
-              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" onerror="handleImgFallback(this)" />
+              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" onerror="handleCardImgFallback(this)" />
             </div>
             <div class="card-info">
               <div class="card-cat">${escapeHtml(p.category)} • ${escapeHtml(p.code)}</div>
@@ -1018,9 +1049,7 @@
       document.getElementById('detail-desc').textContent = prod.description || '';
       document.getElementById('product-qty').textContent = '1';
 
-      const imgEl = document.getElementById('detail-img');
-      delete imgEl.dataset.fallback;
-      imgEl.src = prod.image || 'mh01.png';
+      applyProductColorImage(prod, selectedColor);
 
       const isSoldOut = prod.status.toLowerCase() === 'sold out';
       const addBtn = document.getElementById('btn-add-bag');
@@ -1051,6 +1080,7 @@
 
     function selectColor(color) {
       selectedColor = color;
+      applyProductColorImage(currentProduct, color);
       renderDetailSelectors();
     }
 
